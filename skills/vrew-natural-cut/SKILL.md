@@ -13,6 +13,16 @@ Vrew's automatic editing leaves the flow choppy. This skill turns a `.vrew` into
 It sits **on top of** `vrew-script-edit` (the export/apply engine) and adds a verification layer
 (natural script + fidelity + complete read-through) plus a scene strategy.
 
+## 🚨 CLOSED LOOP — finish verification BEFORE returning to the user
+For an upload-ready / highlight request, do NOT report a result, and do NOT ask the user "did I read it through / should I fix X", until this loop has run to completion **on the final version**:
+1. `build_natural.py` → confirm fidelity 1.0000.
+2. **Run the complete read-through with the forcing function** (per-paragraph quote+verdict; for long scripts fan out parallel read-through agents — see ②). This is MANDATORY, not optional — a written "read it through" without the forcing function regresses to diff-mode every time.
+3. **Auto-fix the high-confidence issues** found: product-name STT (cross-checked against correct spellings elsewhere in the same transcript — e.g. ChatGPT/Gemini/Notion/Anthropic/Claude mangles), obvious dead-air filler clips, clear stutters. Token-count-safe caption edits only (see STT section).
+4. Re-verify (back to 1) until the read-through is clean of mechanical/STT issues.
+5. THEN present, including the read-through findings, and flag only the *judgment* calls (which cuts, name spelling like 룸/루움) for the user.
+
+The user should get a clean result in ONE turn. If they ever doubt, "통독 결과 보여줘" must show the per-paragraph / agent findings — that is their verification.
+
 ## When to use / not use
 - ✅ Editing a `.vrew` into a natural YouTube cut: cuts, cold-open (hook) reorder, trim to N minutes, highlight teasers, scene/chapter re-structuring.
 - ✅ Requests like "no breaks, like a script", "read through and verify", "ready to upload as-is".
