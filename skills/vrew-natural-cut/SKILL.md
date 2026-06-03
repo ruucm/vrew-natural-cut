@@ -41,8 +41,9 @@ It sits **on top of** `vrew-script-edit` (the export/apply engine) and adds a ve
 ### ② Natural script + fidelity + complete read-through — *prove* the flow
 Every edited version:
 1. Run `build_natural.py` to generate the reading script **programmatically** from the manifest and **prove fidelity 1.0000 / diff 0** (objectively: no word changed).
-2. Read the generated `<stem>-natural-script.md` **from clip 1 to the very end** (NOT diff mode — never just the changed seams). Catch dangling clauses, jumps, abandoned threads.
-3. Found a break → fix only that seam and re-verify (loop). **Never claim "zero breaks"** — report remaining flags (original STT/speech artifacts) honestly.
+2. **Complete read-through with a FORCING FUNCTION** (reading "clip 1 to end" without one regresses to diff-mode every time — proven failure). Read `<stem>-natural-script.md` and produce a *verifiable artifact*: **for EVERY paragraph, output (i) a quoted snippet proving you read it + (ii) a verdict — `clean` OR every issue found.** A paragraph with no output = not read. Enumerate ALL of: flow breaks / dangling clauses (관형형·조건절 whose noun/result was cut elsewhere); **token-level STT mis-transcriptions, especially product names** (e.g. ChatGPT mangled as 채찍피티/채찍PT, Gemini→재미나이, Notion→로션, Anthropic→엔트로픽, Claude/Clara→클라나); repetitions/stutters; dead-air filler; name inconsistencies. Gist-scanning for "flow" misses STT errors — proofread token by token.
+   - **Long scripts (≳20 paragraphs): fan out parallel independent agents**, each OWNING a paragraph range with the sole job of enumerating every issue (it can't skim-to-seams; no "already read" bias; coverage provable; independent eyes catch what you'd rationalize away). Aggregate their findings.
+3. Found a break → fix only that seam → **re-read the WHOLE new version again** (a new version is never "the old one minus a few clips" — re-run step 2 fully). **Never claim "zero breaks"** — report remaining flags (original STT/speech) honestly.
 
 > If fidelity is below 1.0, the generator drifted — do NOT touch captions; debug `build_natural.py` instead.
 
