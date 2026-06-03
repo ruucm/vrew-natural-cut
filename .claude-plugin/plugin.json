@@ -1,0 +1,20 @@
+{
+  "name": "vrew-natural-cut",
+  "version": "1.0.0",
+  "description": "Edit Korean Vrew (.vrew) videos into a seamless, script-like flow for YouTube — cut, cold-open reorder, length trim, highlight-teaser duplication, and scene/chapter re-structuring — while proving fidelity 1.0000 (the spoken words never change) and reading through the full assembled result every version to catch breaks. Bundles the vrew-script-edit round-trip engine plus a verification layer (natural-script + fidelity + complete read-through) and the Flatten→Edit→Re-chapter scene strategy.",
+  "author": {
+    "name": "ruucm",
+    "url": "https://github.com/ruucm"
+  },
+  "homepage": "https://github.com/ruucm/vrew-natural-cut",
+  "license": "MIT",
+  "keywords": [
+    "vrew",
+    "video-editing",
+    "youtube",
+    "claude-skill",
+    "korean",
+    "transcript",
+    "subtitle"
+  ]
+}

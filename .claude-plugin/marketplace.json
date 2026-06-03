@@ -1,0 +1,17 @@
+{
+  "name": "vrew-natural-cut",
+  "owner": {
+    "name": "ruucm",
+    "url": "https://github.com/ruucm"
+  },
+  "description": "Vrew video editing as installable Claude Code skills — turn a .vrew into a break-free, script-like YouTube edit with fidelity-proven cuts, highlight teasers, and intentional chapters.",
+  "plugins": [
+    {
+      "name": "vrew-natural-cut",
+      "source": "./",
+      "description": "Seamless, script-like Vrew YouTube editing — cut, cold-open reorder, trim-to-N-minutes, highlight-teaser duplication, and scene/chapter restructuring, while regenerating the reading script programmatically every version to prove fidelity 1.0000 and reading through clip 1 to the end to catch breaks. Bundles the vrew-script-edit round-trip engine. Korean-language videos.",
+      "version": "1.0.0",
+      "keywords": ["vrew", "video-editing", "youtube", "korean", "transcript"]
+    }
+  ]
+}
